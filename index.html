@@ -1,506 +1,619 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filho Tech- Segurança Digital e Soluções Tech</title>
-    <style>
-        :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #2c3e50;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 1.5rem;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
-        
-        .nav-links a:hover {
-            opacity: 0.8;
-        }
-        
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        
-        /* Hero Section */
-        .hero {
-            background: url('https://source.unsplash.com/random/1600x900/?technology,security') no-repeat center center/cover;
-            height: 70vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-        
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-        }
-        
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            color: white;
-            max-width: 600px;
-        }
-        
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .btn {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s;
-            cursor: pointer;
-        }
-        
-        .btn:hover {
-            background: #c0392b;
-        }
-        
-        /* Sections */
-        section {
-            padding: 4rem 0;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background: var(--secondary);
-        }
-        
-        /* Services */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .service-card {
-            background: white;
-            border-radius: 8px;
-            padding: 2rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .service-icon {
-            font-size: 2.5rem;
-            color: var(--secondary);
-            margin-bottom: 1rem;
-        }
-        
-        /* Project */
-        .project-highlight {
-            background: var(--primary);
-            color: white;
-            padding: 4rem 0;
-            text-align: center;
-        }
-        
-        .project-highlight h2 {
-            margin-bottom: 1.5rem;
-        }
-        
-        /* Locations */
-        .locations {
-            background: #f8f9fa;
-        }
-        
-        .locations-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            text-align: center;
-        }
-        
-        .location-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-        }
-        
-        /* CTA */
-        .cta {
-            text-align: center;
-            padding: 4rem 0;
-            background: linear-gradient(135deg, var(--secondary), var(--primary));
-            color: white;
-        }
-        
-        .cta h2 {
-            margin-bottom: 1.5rem;
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: white;
-            padding: 3rem 0 1.5rem;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-section h3 {
-            margin-bottom: 1rem;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-        
-        .footer-section h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 50px;
-            height: 2px;
-            background: var(--secondary);
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        
-        .social-links a {
-            color: white;
-            font-size: 1.5rem;
-            transition: color 0.3s;
-        }
-        
-        .social-links a:hover {
-            color: var(--secondary);
-        }
-        
-        .copyright {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--primary);
-                flex-direction: column;
-                padding: 1rem 0;
-            }
-            
-            .nav-links.active {
-                display: flex;
-            }
-            
-            .nav-links li {
-                margin: 0;
-                text-align: center;
-                padding: 0.8rem 0;
-            }
-            
-            .mobile-menu {
-                display: block;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Suporte tecnológico residencial e pessoal em Florianópolis. Ajuda com internet, computadores, celulares, Smart TVs e segurança digital.">
+
+  <title>Filho de Aluguel Tech | Suporte Tecnológico sem Complicação</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
+
 <body>
-    <header>
-        <div class="container header-content">
-            <div class="logo">Filho Tech Solutions</div>
-            <div class="mobile-menu">☰</div>
-            <ul class="nav-links">
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#servicos">Serviços</a></li>
-                <li><a href="#projeto">Projeto</a></li>
-                <li><a href="#localizacao">Atendimento</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </div>
-    </header>
 
-    <section class="hero" id="inicio">
-        <div class="container hero-content">
-            <h1>Segurança Digital e Soluções Tech</h1>
-            <p>Proteja seus dados, evite golpes e resolva problemas técnicos com especialistas na Grande Florianópolis.</p>
-            <a href="#servicos" class="btn">Saiba Mais</a>
-        </div>
-    </section>
+  <!-- CABEÇALHO -->
+  <header class="site-header">
+    <div class="container">
 
-    <section id="servicos">
-        <div class="container">
-            <h2 class="section-title">Nossos Serviços</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">🔒</div>
-                    <h3>Consultoria em Segurança Digital</h3>
-                    <p>Avaliamos sua presença online e ajudamos a proteger seus dados contra ameaças digitais.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">💻</div>
-                    <h3>Suporte Técnico Completo</h3>
-                    <p>Conserto e manutenção de computadores, notebooks, celulares e tablets.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">📱</div>
-                    <h3>Recuperação de Dados</h3>
-                    <p>Recuperamos seus arquivos importantes de dispositivos danificados ou corrompidos.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🛡️</div>
-                    <h3>Configuração de Segurança</h3>
-                    <p>Implementamos medidas de proteção para suas contas e dispositivos.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+      <a href="#inicio" class="brand" aria-label="Filho de Aluguel Tech - início">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" fill="none"
+               xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true">
+            <rect x="3" y="3" width="34" height="34" rx="9"
+                  stroke="currentColor" stroke-width="2"/>
+            <path d="M12 14H28M20 14V27M14 27H26"
+                  stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round"/>
+          </svg>
+        </span>
 
-    <section class="project-highlight" id="projeto">
-        <div class="container">
-            <h2>Projeto Membrana</h2>
-            <p>Um jogo de realidade alternativa que ensina segurança digital enquanto você se diverte. Participe do ARG e aprenda a se proteger online de forma envolvente.</p>
-            <a href="https://ops-era-phishing.github.io/Membrana/" class="btn" style="margin-top: 1.5rem;">Comece Agora</a>
-        </div>
-    </section>
+        <span class="brand-name">Filho de Aluguel Tech</span>
+      </a>
 
-    <section class="locations" id="localizacao">
-        <div class="container">
-            <h2 class="section-title">Atendimento na Grande Florianópolis</h2>
-            <div class="locations-grid">
-                <div class="location-card">
-                    <h3>Florianópolis</h3>
-                    <p>Centro, Trindade, Lagoa, Sul e Norte da Ilha</p>
-                </div>
-                <div class="location-card">
-                    <h3>São José</h3>
-                    <p>Todos os bairros com atendimento especializado</p>
-                </div>
-                <div class="location-card">
-                    <h3>Palhoça</h3>
-                    <p>Atendimento em toda a região</p>
-                </div>
-                <div class="location-card">
-                    <h3>Biguaçu</h3>
-                    <p>Suporte técnico rápido e eficiente</p>
-                </div>
-            </div>
-        </div>
-    </section>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="main-navigation">
+        ☰
+      </button>
 
-    <section class="cta" id="contato">
-        <div class="container">
-            <h2>Precisa de Ajuda com Problemas Técnicos?</h2>
-            <p>Entre em contato agora mesmo e agende uma visita técnica</p>
-            <a href="https://wa.me/5548988742011" class="btn" style="background: #25D366; margin-top: 1.5rem;">WhatsApp</a>
-        </div>
-    </section>
+      <nav class="nav" id="main-navigation" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato" class="btn btn-primary btn-small">
+          Fale conosco
+        </a>
+      </nav>
 
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Filho Tech Solutions</h3>
-                    <p>Educação digital, segurança online e soluções técnicas para a Grande Florianópolis.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Conecte-se</h3>
-                    <p>Siga nossas redes para dicas de segurança e novidades do projeto:</p>
-                    <div class="social-links">
-                        <a href="#">📘</a>
-                        <a href="#">📷</a>
-                        <a href="#">▶️</a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h3>Contato</h3>
-                    <p>Email: kenner.ruizv@gmail.com </p>
-                    <p>WhatsApp: (48) 988742011</p>
-                    <p>Atendimento: Seg-Sex, 8h-18h</p>
-                </div>
-            </div>
-
-
-<div style="
-    background: linear-gradient(135deg, #1a365d, #2d3748);
-    color: white;
-    padding: 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    margin: 1.5rem 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    text-align: center;
-">
-    <div style="margin-bottom: 1rem;">
-        <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem;">
-            🔒 Conheça Nossas Políticas de Segurança
-        </h4>
-        <p style="margin: 0; opacity: 0.9; font-size: 0.95rem;">
-            Trabalhamos com sigilo absoluto e transparência
-        </p>
     </div>
-    <a href="./politicas_de_privacidade_e_seguranca.html" 
-       style="
-           display: inline-block;
-           background: #3182ce;
-           color: white;
-           padding: 0.7rem 1.5rem;
-           border-radius: 6px;
-           text-decoration: none;
-           font-weight: 600;
-           transition: background 0.3s ease;
-           border: 2px solid #3182ce;
-       "
-       onmouseover="this.style.background='#2c5aa0'"
-       onmouseout="this.style.background='#3182ce'"
-    >
-        Ver Políticas Completas
-    </a>
-</div>
+  </header>
 
 
+  <main>
 
+    <!-- APRESENTAÇÃO -->
+    <section id="inicio">
+      <div class="container">
 
+        <div class="hero-content">
 
-            <div class="copyright">
-                <p>&copy; 2026 Filho Tech solutions- Todos os direitos reservados</p>
-            </div>
+          <span class="eyebrow">
+            SUPORTE TECNOLÓGICO EM FLORIANÓPOLIS
+          </span>
+
+          <h1>
+            A tecnologia pode ser complicada.
+            <span>Resolver não precisa.</span>
+          </h1>
+
+          <p>
+            Uma ajuda prática e próxima para configurar seus dispositivos,
+            resolver problemas tecnológicos e deixar sua rotina mais simples.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary">
+              Solicitar atendimento
+            </a>
+
+            <a href="#servicos" class="btn btn-secondary">
+              Conhecer os serviços
+            </a>
+          </div>
+
         </div>
-    </footer>
 
-    <script>
-        // Menu mobile toggle
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        });
-        
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    document.querySelector('.nav-links').classList.remove('active');
-                }
-            });
-        });
-    </script>
+      </div>
+    </section>
+
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">NOSSOS SERVIÇOS</span>
+
+          <h2>Como podemos ajudar?</h2>
+
+          <p>
+            Soluções para os problemas tecnológicos do cotidiano,
+            com atendimento orientado à sua necessidade.
+          </p>
+        </div>
+
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">⌁</div>
+
+            <h3>Internet & Wi-Fi</h3>
+
+            <p>
+              Configuração de roteadores, conexão de dispositivos,
+              redes domésticas e orientação para melhorar o sinal.
+            </p>
+
+            <a href="#contato"
+               class="service-link"
+               data-service="internet-wifi">
+              Preciso de ajuda →
+            </a>
+          </article>
+
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">▣</div>
+
+            <h3>Computadores & Notebooks</h3>
+
+            <p>
+              Instalação de programas, configurações, atualizações
+              e suporte para sistemas operacionais.
+            </p>
+
+            <a href="#contato"
+               class="service-link"
+               data-service="computadores">
+              Preciso de ajuda →
+            </a>
+          </article>
+
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">▯</div>
+
+            <h3>Celulares & Tablets</h3>
+
+            <p>
+              Configuração inicial, transferência de dados,
+              backups e organização dos dispositivos.
+            </p>
+
+            <a href="#contato"
+               class="service-link"
+               data-service="celulares">
+              Preciso de ajuda →
+            </a>
+          </article>
+
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">⌗</div>
+
+            <h3>Smart TVs & Casa Conectada</h3>
+
+            <p>
+              Configuração de Smart TVs, aplicativos de streaming,
+              dispositivos inteligentes e assistentes virtuais.
+            </p>
+
+            <a href="#contato"
+               class="service-link"
+               data-service="smart-home">
+              Preciso de ajuda →
+            </a>
+          </article>
+
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">▤</div>
+
+            <h3>Impressoras & Periféricos</h3>
+
+            <p>
+              Instalação e configuração de impressoras,
+              conexões e acessórios para computadores.
+            </p>
+
+            <a href="#contato"
+               class="service-link"
+               data-service="impressoras">
+              Preciso de ajuda →
+            </a>
+          </article>
+
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">◇</div>
+
+            <h3>Suporte & Segurança Digital</h3>
+
+            <p>
+              Orientação sobre proteção de contas, privacidade,
+              boas práticas e prevenção de golpes digitais.
+            </p>
+
+            <a href="#contato"
+               class="service-link"
+               data-service="suporte-digital">
+              Preciso de ajuda →
+            </a>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">ATENDIMENTO SIMPLES</span>
+
+          <h2>Sem complicação, do início ao fim.</h2>
+
+          <p>
+            Primeiro entendemos o que você precisa.
+            Depois alinhamos a melhor forma de resolver.
+          </p>
+        </div>
+
+
+        <div class="process-grid">
+
+          <article class="process-item">
+            <span class="process-number">01</span>
+
+            <h3>Você explica</h3>
+
+            <p>
+              Conte o que está acontecendo e qual ajuda você procura.
+            </p>
+          </article>
+
+
+          <article class="process-item">
+            <span class="process-number">02</span>
+
+            <h3>Avaliamos</h3>
+
+            <p>
+              Entendemos a necessidade e verificamos as possibilidades.
+            </p>
+          </article>
+
+
+          <article class="process-item">
+            <span class="process-number">03</span>
+
+            <h3>Combinamos</h3>
+
+            <p>
+              Definimos o atendimento, o escopo e as condições antes de começar.
+            </p>
+          </article>
+
+
+          <article class="process-item">
+            <span class="process-number">04</span>
+
+            <h3>Resolvemos</h3>
+
+            <p>
+              Realizamos o serviço conforme o que foi combinado.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MODALIDADES -->
+    <section id="atendimento">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">FORMAS DE ATENDIMENTO</span>
+
+          <h2>Ajuda onde você precisar.</h2>
+
+          <p>
+            Escolhemos a modalidade de atendimento de acordo
+            com o tipo de serviço e sua necessidade.
+          </p>
+        </div>
+
+
+        <div class="modalities-grid">
+
+          <article class="modality-card">
+            <h3>Atendimento presencial</h3>
+
+            <p>
+              Suporte residencial em Florianópolis e região,
+              conforme disponibilidade e tipo de serviço.
+            </p>
+          </article>
+
+
+          <article class="modality-card">
+            <h3>Suporte remoto</h3>
+
+            <p>
+              Orientação e assistência à distância para
+              situações que podem ser resolvidas remotamente.
+            </p>
+          </article>
+
+
+          <article class="modality-card">
+            <h3>Orientação tecnológica</h3>
+
+            <p>
+              Ajuda para escolher, configurar e utilizar
+              melhor seus dispositivos e serviços digitais.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SOBRE -->
+    <section id="sobre">
+
+      <div class="container">
+
+        <div class="about-content">
+
+          <span class="eyebrow">SOBRE O PROJETO</span>
+
+          <h2>Tecnologia deve facilitar a vida.</h2>
+
+          <p>
+            O Filho de Aluguel Tech nasceu com uma proposta simples:
+            tornar a tecnologia mais acessível no dia a dia.
+          </p>
+
+          <p>
+            Nem todo problema precisa virar uma dor de cabeça.
+            Às vezes, uma configuração, uma orientação ou um pouco
+            de assistência técnica já fazem toda a diferença.
+          </p>
+
+          <p>
+            Nosso foco é oferecer atendimento próximo, comunicação
+            clara e soluções adequadas à necessidade de cada pessoa.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section id="faq">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">DÚVIDAS FREQUENTES</span>
+
+          <h2>Antes de solicitar atendimento.</h2>
+        </div>
+
+
+        <div class="faq-list">
+
+          <article class="faq-item">
+            <h3>Vocês atendem em domicílio?</h3>
+
+            <p>
+              Sim. O atendimento presencial pode ser realizado
+              em Florianópolis e região, conforme disponibilidade
+              e natureza do serviço.
+            </p>
+          </article>
+
+
+          <article class="faq-item">
+            <h3>É possível resolver problemas remotamente?</h3>
+
+            <p>
+              Sim. Alguns serviços permitem suporte remoto.
+              Essa possibilidade é avaliada antes do atendimento
+              e depende da autorização do cliente.
+            </p>
+          </article>
+
+
+          <article class="faq-item">
+            <h3>Como funciona o orçamento?</h3>
+
+            <p>
+              Você explica sua necessidade, avaliamos o serviço
+              e alinhamos o escopo e as condições antes de iniciar.
+            </p>
+          </article>
+
+
+          <article class="faq-item">
+            <h3>Vocês fazem consertos de equipamentos?</h3>
+
+            <p>
+              O atendimento é voltado principalmente à configuração,
+              instalação e suporte tecnológico. Reparos eletrônicos
+              especializados dependem de avaliação e qualificação específica.
+            </p>
+          </article>
+
+
+          <article class="faq-item">
+            <h3>Preciso informar minhas senhas?</h3>
+
+            <p>
+              Não envie senhas por mensagens. Caso algum procedimento
+              exija acesso ao dispositivo ou conta, isso será explicado
+              e autorizado previamente.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTATO -->
+    <section id="contato">
+
+      <div class="container">
+
+        <div class="contact-grid">
+
+          <div class="contact-copy">
+
+            <span class="eyebrow">FALE CONOSCO</span>
+
+            <h2>Vamos resolver isso juntos?</h2>
+
+            <p>
+              Conte um pouco sobre o que você precisa.
+              Vamos entender sua situação e orientar os próximos passos.
+            </p>
+
+            <p>
+              Atendimento em Florianópolis e região,
+              com suporte remoto para serviços compatíveis.
+            </p>
+
+          </div>
+
+
+          <form id="contact-form" class="contact-form">
+
+            <div class="form-group">
+              <label for="name">Seu nome</label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Como podemos chamar você?"
+                autocomplete="name"
+                required>
+            </div>
+
+
+            <div class="form-group">
+              <label for="need">Qual é a sua necessidade?</label>
+
+              <select id="need" name="need" required>
+                <option value="">Selecione um serviço</option>
+
+                <option value="internet-wifi">Internet & Wi-Fi</option>
+
+                <option value="computadores">Computadores & Notebooks</option>
+
+                <option value="celulares">Celulares & Tablets</option>
+
+                <option value="smart-home">Smart TVs & Casa Conectada</option>
+
+                <option value="impressoras">Impressoras & Periféricos</option>
+
+                <option value="suporte-digital">Suporte & Segurança Digital</option>
+
+                <option value="outro">Outra necessidade</option>
+              </select>
+            </div>
+
+
+            <div class="form-group">
+              <label for="message">Conte um pouco mais</label>
+
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Descreva brevemente o que está acontecendo..."></textarea>
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">
+              Enviar pelo WhatsApp
+            </button>
+
+            <p class="form-note">
+              Suas informações serão utilizadas para dar continuidade
+              ao atendimento.
+            </p>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-content">
+
+        <a href="#inicio" class="brand">
+          <span class="brand-name">Filho de Aluguel Tech</span>
+        </a>
+
+        <p>
+          Tecnologia sem complicação. Pode chamar!
+        </p>
+
+        <div class="footer-links">
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </div>
+
+        <p>
+          © <span id="year"></span> Filho de Aluguel Tech.
+          Todos os direitos reservados.
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ATALHO PARA CONTATO -->
+  <a
+    href="#contato"
+    class="floating-whatsapp"
+    aria-label="Ir para o formulário de contato">
+
+    <svg viewBox="0 0 24 24"
+         width="25"
+         height="25"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+      <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.4A8.4 8.4 0 1 1 21 11.5Z"/>
+      <path d="M8.5 9.5c.5 2 2 3.5 4 4"/>
+    </svg>
+
+  </a>
+
 </body>
-                      </html>
+</html>
+
